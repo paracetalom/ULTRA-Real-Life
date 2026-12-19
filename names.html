@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop name options</title>
+<meta name="claude:search" content="A page of four candidate brand names for a Thai fruit export business, each with a simple letter logo and a short note on its meaning. Visitors compare the names side by side on tamarind-brown and sand cards, like a naming shortlist board.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Public+Sans:wght@400;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet naming shortlist. IDEA: export carton labels laid side by side.
+   PICTURE: each name drawn as its own label with a letter mark. COLOUR and TYPE: tamarind brown, sand, ochre; Big Shoulders + Sarabun.
+   LAYOUT: title, then a grid of four label cards. */
+:root{color-scheme:light dark;--bg:light-dark(#f6ead2,#1c1209);--ink:light-dark(#2a1709,#f4e6cb);--soft:light-dark(#6b4a2e,#c9ae8a);--card:light-dark(#fffaf0,#26180c);--line:light-dark(#e2cfa8,#4a3420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Public Sans",sans-serif;padding:clamp(24px,5vw,56px) max(5vw,16px)}
+h1{font:800 clamp(32px,5vw,46px)/1.1 "Big Shoulders Display",sans-serif;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;max-width:1240px;margin-top:24px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.lab{display:flex;align-items:center;gap:14px;padding:22px;color:#f6ead2}
+.m{display:grid;place-items:center;width:58px;height:58px;flex:none;font:800 28px "Big Shoulders Display",sans-serif}
+.n{font:800 30px/1 "Big Shoulders Display",sans-serif}
+.c p{margin:0;padding:16px 22px 20px;color:var(--soft)}.c p b{color:var(--ink)}
+</style>
+</head>
+<body>
+<h1>ชื่อร้านให้เลือก</h1>
+<div>เว็บตอนนี้ใช้ชื่อชั่วคราว “Siam Orchard Trade” เลือกชื่อไหนก็เปลี่ยนได้ในบรรทัดเดียว ยังไม่ได้ตรวจเครื่องหมายการค้าหรือชื่อซ้ำ</div>
+<div class="grid" id="g"></div>
+<script>
+{
+const N=[
+ ["Siam Orchard Trade","SO","#4a2a12","#e3a13a","50%","แนะนำ: ไม่ผูกกับมะขามอย่างเดียว เพิ่มผลไม้อื่นทีหลังได้ คำว่า Siam ทำให้คนต่างชาติรู้ทันทีว่ามาจากไทย"],
+ ["Makham & Co.","M","#2f4a22","#f6ead2","14px","ใช้คำไทย “มะขาม” ตรงๆ จำง่ายและมีเอกลักษณ์ แต่ถ้าขายผลไม้อื่นในอนาคต ชื่ออาจแคบไป"],
+ ["Golden Pod Export","GP","#7a4520","#f6d27a","10px 30px","สื่อถึงฝักมะขามสีทอง ฟังดูพรีเมียม เหมาะกับสินค้าส่งออกเกรดดี"],
+ ["Thai Harvest Link","TH","#123a3a","#e3a13a","50% 50% 50% 8px","เน้นการเป็นตัวกลางเชื่อมผู้ซื้อกับผลผลิตไทย เข้ากับธุรกิจนายหน้าและขนส่ง"]
+];
+document.getElementById("g").innerHTML=N.map(([n,m,bg,fg,r,t])=>`<div class="c"><div class="lab" style="background:${bg}"><span class="m" style="background:${fg};color:${bg};border-radius:${r}">${m}</span><span class="n">${n}</span></div><p><b>${n}</b> ${t}</p></div>`).join("");
+}
+</script>
+</body>
+</html>
