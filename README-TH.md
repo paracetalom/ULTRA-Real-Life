@@ -1,13 +1,14 @@
 # เว็บรับคำขอใบเสนอราคา มะขามหวาน (ไม่มีค่าใช้จ่าย)
 
 ไฟล์ในโฟลเดอร์นี้
-- `index.html` หน้าเว็บทั้งหมด (ไฟล์เดียว)
+- `index.html` หน้าแรก = แคตตาล็อกพลิกหน้า (รูปอยู่ใน `catalogue/img/`, PDF ใน `catalogue/`)
+- `quote/index.html` หน้าเว็บรับคำขอใบเสนอราคา (ฟอร์ม)
 - `images/` ใส่รูปสินค้า
 - `apps-script/Code.gs` โค้ดที่รับข้อมูลจากฟอร์มไปลง Google Sheets และให้คะแนนลูกค้า
 - `names.html` ตัวเลือกชื่อร้าน
 
 ## 1. แก้ชื่อร้าน สินค้า และรูป
-เปิด `index.html` หาบล็อก `EDIT HERE` ด้านล่างไฟล์
+เปิด `quote/index.html` หาบล็อก `EDIT HERE` ด้านล่างไฟล์
 - `SITE.name` / `SITE.mark` ชื่อร้านและตัวอักษรโลโก้
 - `PRODUCTS` เพิ่มสินค้าใหม่ = copy บล็อก `{ ... }` หนึ่งก้อนแล้วแก้ข้อความ
 - รูป: วางไฟล์ เช่น `images/sweet-tamarind.jpg` แล้วใส่ใน `image: "images/sweet-tamarind.jpg"` ถ้าเว้นว่างจะใช้ภาพวาดแทน
@@ -21,7 +22,7 @@
 4. กด Deploy → New deployment → เลือกชนิด Web app
    - Execute as: **Me**
    - Who has access: **Anyone**
-5. Copy URL ที่ได้ (ลงท้ายด้วย `/exec`) ไปใส่ใน `index.html` ตรง `formEndpoint: ""`
+5. Copy URL ที่ได้ (ลงท้ายด้วย `/exec`) ไปใส่ใน `quote/index.html` ตรง `formEndpoint: ""`
 6. ถ้าแก้ `Code.gs` ภายหลัง ต้อง Deploy → Manage deployments → Edit → Version: New version ไม่งั้นเว็บจะยังใช้โค้ดเก่า
 7. (ไม่บังคับ) ใส่อีเมลใน `NOTIFY_EMAIL` เพื่อให้ส่งอีเมลแจ้งทุกครั้งที่มีลูกค้าระดับ Hot
 
@@ -50,7 +51,7 @@
 3. รอสักครู่ จะได้ลิงก์ `https://<username>.github.io/<repo>/`
 
 ## 5. ลิงก์ที่ใช้ในสตอรี่ Snapchat
-เติม `?src=snap` ท้ายลิงก์ เช่น `https://<username>.github.io/<repo>/?src=snap#quote`
+เติม `?src=snap` ท้ายลิงก์ เช่น `https://<username>.github.io/<repo>/?src=snap` (หน้าแคตตาล็อก) หรือ `https://<username>.github.io/<repo>/quote/?src=snap#quote` (ตรงไปที่ฟอร์ม)
 คอลัมน์ Source ใน Sheet จะบอกว่าลูกค้ามาจากสตอรี่ ถ้าลงหลายช่องทางให้เปลี่ยนคำได้ เช่น `?src=snap-dec`
 
 ## ข้อควรระวัง
