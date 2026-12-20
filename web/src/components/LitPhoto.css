@@ -1,0 +1,6 @@
+/* A photo with a relit copy on top. The plain image stays in place until (and unless) the relit one is ready. */
+.lit { position: relative; display: block; width: 100%; height: 100%; }
+.lit img, .lit canvas { width: 100%; height: 100%; object-fit: cover; }
+.lit canvas { position: absolute; inset: 0; display: block; opacity: 0; pointer-events: none; }
+.lit.is-lit canvas { opacity: 1; }
+.lit.is-lit img { opacity: 0; }

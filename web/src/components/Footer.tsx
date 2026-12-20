@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { gsap, MQ, splitChars, useSectionMotion } from "../lib/motion";
 import { NAV, PRODUCTS, SITE, SPEC } from "../content/site";
+import { castLetters, trackLamp } from "../lib/lamp";
 import "./Footer.css";
 
 export default function Footer() {
@@ -9,11 +10,15 @@ export default function Footer() {
     const q = gsap.utils.selector(el);
     mm.add(MQ.motion, () => {
       // the closing line assembles letter by letter as the page runs out
-      gsap.from(splitChars(q(".footer__big .mask > span")), {
+      const chars = splitChars(q(".footer__big .mask > span")) as HTMLElement[];
+      gsap.from(chars, {
         yPercent: 120, rotateX: -70, transformOrigin: "50% 100% -0.3em", ease: "power3.out", stagger: { each: 0.03 },
         scrollTrigger: { trigger: q(".footer__big")[0], start: "top 95%", end: "bottom 70%", scrub: 0.8 },
       });
       gsap.fromTo(q(".footer__light"), { opacity: 0 }, { opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom bottom", scrub: true } });
+      // and the lamp is still there, picking out the letters it passes
+      const offs = [castLetters(chars, { shade: 0.55, reach: 0.5, shadow: false }), trackLamp(q(".footer__light")[0] as HTMLElement)];
+      return () => offs.forEach((f) => f());
     });
     mm.add(MQ.desktop, () => {
       // the footer rises from under the page instead of scrolling in with it

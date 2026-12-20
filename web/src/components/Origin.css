@@ -25,3 +25,8 @@
   .origin__wide { grid-column: 4 / 7; grid-row: 3; margin-top: -6rem; }
   .origin__text { grid-column: 1 / 7; grid-row: 4; padding: 2.5rem 0 0; }
 }
+
+/* desktop: the orchard arrives while the hero fades out, so the page is never just black */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .origin { margin-top: -50vh; z-index: 2; }
+}

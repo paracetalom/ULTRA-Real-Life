@@ -1,5 +1,9 @@
 .footer { position: relative; overflow: hidden; background: var(--obsidian); padding: clamp(6rem, 16vh, 11rem) var(--gutter) 2rem; }
 .footer__light { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60vw 40vw at 20% 110%, rgba(89, 50, 31, .55), transparent 70%); }
+.footer__light::before {
+  content: ""; position: absolute; left: -30vmax; top: -22vmax; width: 60vmax; height: 44vmax; will-change: transform;
+  transform: translate(var(--lx, 30vw), var(--ly, 30vh)); background: radial-gradient(closest-side, rgba(179, 138, 82, .2), transparent);
+}
 .footer__big { position: relative; font-size: clamp(3.2rem, 12.5vw, 15rem); line-height: .82; margin-left: -.04em; }
 .footer__big .mask:last-child { padding-left: 1.1em; color: var(--gold); }
 .footer__cta { position: relative; margin-top: 3rem; }

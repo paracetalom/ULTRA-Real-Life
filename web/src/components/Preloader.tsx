@@ -41,6 +41,9 @@ export default function Preloader() {
       const open = gsap.timeline({ paused: true, onComplete: () => setGone(true) });
       open.to(q(".pre__brand .ch, .pre__meta > *"), { yPercent: -110, duration: 0.7 * k + 0.2, ease: "expo.in", stagger: 0.02 })
         .to(q(".pre__line"), { scaleX: 0, transformOrigin: "100% 50%", duration: 0.5, ease: "expo.in" }, 0.15)
+        // light leaks through the seam just before the curtain parts
+        .fromTo(q(".pre__seam"), { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.7, ease: "expo.inOut" }, 0.3)
+        .to(q(".pre__seam"), { scaleY: 9, opacity: 0, duration: 0.9, ease: "power2.out" }, 1)
         .add(() => { markIntroDone(); document.documentElement.classList.remove("is-loading"); }, "-=0.15")
         .to(q(".pre__top"), { yPercent: -100, duration: 1.1, ease: "expo.inOut" }, "-=0.2")
         .to(q(".pre__bot"), { yPercent: 100, duration: 1.1, ease: "expo.inOut" }, "<");
@@ -65,6 +68,7 @@ export default function Preloader() {
     <div className="pre" ref={ref} aria-hidden="true">
       <div className="pre__top" />
       <div className="pre__bot" />
+      <div className="pre__seam" />
       <div className="pre__inner">
         <p className="pre__brand display">{[...SITE.brand].map((c, i) => <span className="ch-mask" key={i}><span className="ch">{c}</span></span>)}</p>
         <span className="pre__line" />

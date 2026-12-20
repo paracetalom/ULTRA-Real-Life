@@ -36,3 +36,10 @@
   .map figcaption { padding: 0 var(--gutter); }
 }
 @media (prefers-reduced-motion: reduce) { .map__pulse { display: none; } }
+
+/* a light leaves Thailand and runs along each route to its port */
+.map__ship { fill: none; stroke: #ffe3b0; stroke-width: .8; stroke-linecap: round; stroke-dasharray: .05 1.2; stroke-dashoffset: .05; filter: drop-shadow(0 0 1px #ffc773); animation: ship 5.2s cubic-bezier(.5, 0, .5, 1) infinite; }
+.route-eu .map__ship { animation-duration: 7.5s; }
+.route-as .map__ship { animation-duration: 4.2s; }
+@keyframes ship { 0% { stroke-dashoffset: .05; } 78%, 100% { stroke-dashoffset: -1.02; } }
+@media (prefers-reduced-motion: reduce) { .map__ship { display: none; } }

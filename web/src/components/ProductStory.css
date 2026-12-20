@@ -37,3 +37,9 @@
   .frame:nth-of-type(even) { margin-left: auto; padding-left: 0; }
   .frame:nth-of-type(odd) { padding-right: 0; }
 }
+
+.frame__img {
+  /* offset from the frame's centre, pointing away from the lamp (see trackLamp) */
+  --dx: clamp(-46px, calc((14vw - var(--lx, 0px)) * .07), 46px); --dy: clamp(-34px, calc((30vh - var(--ly, 0px)) * .09), 46px);
+  box-shadow: calc(var(--dx) * .3) calc(var(--dy) * .3) 10px rgba(6, 3, 1, .4), var(--dx) var(--dy) 48px rgba(6, 3, 1, .6);
+}

@@ -12,3 +12,6 @@
 .pre__num { color: var(--gold); font-variant-numeric: tabular-nums; }
 html.is-loading, html.is-loading body { overflow: hidden; }
 @media (max-width: 599px) { .pre__meta span:first-child { max-width: 60%; } }
+
+.pre__seam { position: absolute; left: 0; right: 0; top: 50%; height: 90px; margin-top: -45px; opacity: 0;
+  background: radial-gradient(50% 1px at 50% 50%, #fff0cf 60%, transparent), radial-gradient(50% 50% at 50% 50%, rgba(255, 196, 112, .5), transparent 70%); }

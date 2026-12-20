@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { gsap, MQ, riseChars, splitChars, useSectionMotion } from "../lib/motion";
 import { GRADES, SITE } from "../content/site";
 import type { GradeId } from "./Specs";
+import Sunlight from "./Sunlight";
 import "./Inquiry.css";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -73,6 +74,7 @@ export default function Inquiry({ grade, onGrade }: { grade: GradeId; onGrade: (
 
   return (
     <section className="inquiry" id="contact" ref={ref} aria-labelledby="inquiry-title">
+      <Sunlight corner />
       <div className="inquiry__side">
         <h2 className="inquiry__title display" id="inquiry-title">
           <span className="mask"><span>Let's discuss</span></span>
