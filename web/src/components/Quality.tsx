@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { gsap, MQ, useSectionMotion } from "../lib/motion";
+import { gsap, MQ, riseChars, splitChars, useSectionMotion } from "../lib/motion";
 import pallets from "../assets/photos/pallets.webp";
 import reefer from "../assets/photos/reefer.webp";
 import "./Quality.css";
@@ -17,7 +17,7 @@ export default function Quality() {
   useSectionMotion(ref, (mm, el) => {
     const q = gsap.utils.selector(el);
     mm.add(MQ.motion, () => {
-      gsap.from(q(".quality__title .mask > span"), { yPercent: 108, duration: 1.3, stagger: 0.12, ease: "expo.out", scrollTrigger: { trigger: q(".quality__title")[0], start: "top 80%" } });
+      riseChars(splitChars(q(".quality__title .mask > span")), { scrollTrigger: { trigger: q(".quality__title")[0], start: "top 80%" } });
       q(".ledger > div").forEach((li) => {
         gsap.from(li.querySelector(".ledger__rule"), { scaleX: 0, duration: 1.1, ease: "expo.inOut", scrollTrigger: { trigger: li, start: "top 88%" } });
         gsap.from(li.querySelectorAll("dt, dd"), { opacity: 0, y: 14, duration: 0.8, stagger: 0.08, delay: 0.25, scrollTrigger: { trigger: li, start: "top 88%" } });
@@ -26,6 +26,9 @@ export default function Quality() {
       gsap.fromTo(q(".quality__reefer"), { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: q(".quality__reefer")[0], start: "top 85%" } });
     });
     mm.add(MQ.desktop, () => {
+      // and back to night as the cartons leave the spec sheet
+      gsap.fromTo(el, { backgroundColor: "#f2e8d7" }, { backgroundColor: "#100c09", ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 45%", scrub: true } });
+      gsap.fromTo(q(".quality__pallets img"), { scale: 1.25 }, { scale: 1, ease: "none", scrollTrigger: { trigger: q(".quality__pallets")[0], start: "top bottom", end: "bottom top", scrub: true } });
       gsap.fromTo(q(".quality__pallets img"), { yPercent: -8 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
       gsap.fromTo(q(".quality__reefer"), { yPercent: 20 }, { yPercent: -20, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
     });

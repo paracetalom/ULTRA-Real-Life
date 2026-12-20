@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { getLenis } from "../lib/smooth";
 import { NAV, SITE } from "../content/site";
 import "./Nav.css";
 
@@ -6,6 +7,7 @@ export default function Nav() {
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const bar = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -14,6 +16,8 @@ export default function Nav() {
       setSolid(y > 40);
       setHidden(y > last && y > 200);
       last = y;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -21,6 +25,7 @@ export default function Nav() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) getLenis()?.stop(); else getLenis()?.start();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -40,6 +45,7 @@ export default function Nav() {
         <a className="nav__cta-m" href="#contact" onClick={() => setOpen(false)}>Request a quotation</a>
       </nav>
       <a className="btn btn--solid nav__cta" href="#contact">Request a quotation <span className="line" aria-hidden="true" /></a>
+      <span className="nav__progress" aria-hidden="true"><span ref={bar} /></span>
       <button className="nav__toggle" type="button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
         <span aria-hidden="true" className="nav__bars" />

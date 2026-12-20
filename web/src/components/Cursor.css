@@ -1,0 +1,12 @@
+.cursor { position: fixed; left: 0; top: 0; z-index: 80; pointer-events: none; opacity: 0; mix-blend-mode: difference; }
+.cursor__ring {
+  position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border: 1px solid var(--ivory); border-radius: 50%;
+  transition: transform .5s var(--ease-cine), background-color .4s var(--ease-cine), border-color .4s;
+}
+.cursor__label { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(.6); opacity: 0; color: var(--obsidian); white-space: nowrap; transition: opacity .3s, transform .5s var(--ease-cine); }
+.cursor.is-hot .cursor__ring { transform: scale(1.7); background: var(--ivory); }
+.cursor.is-word .cursor__ring { transform: scale(2.6); background: var(--ivory); }
+.cursor.is-word .cursor__label { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+@media (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor { display: none; } }
+.cursor.is-word { mix-blend-mode: normal; }
+.cursor.is-word .cursor__ring { border-color: var(--ivory); }

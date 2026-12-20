@@ -39,3 +39,5 @@
   .fig--moq { grid-column: 3 / 7; }
   .specs__drawing { grid-column: 1 / 7; }
 }
+.box-draw .cartons rect { fill: var(--gold); fill-opacity: .42; stroke: none; transform-box: fill-box; transform-origin: 50% 100%; }
+.fig__val { display: inline; }

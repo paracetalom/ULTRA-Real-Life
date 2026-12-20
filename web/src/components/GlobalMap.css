@@ -10,7 +10,7 @@
 .market__line span { display: block; color: rgba(242,232,215,.42); }
 .market[aria-pressed="true"] .market__name, .market:hover .market__name { color: var(--gold); transform: translateX(.4rem); }
 
-.map { position: relative; }
+.map { position: relative; overflow: hidden; }
 .map svg { width: 100%; height: auto; overflow: visible; }
 .map__land circle { fill: rgba(242, 232, 215, .2); transition: fill .5s var(--ease-cine); }
 .map__arc { fill: none; stroke: var(--gold); stroke-width: .45; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: .75; transition: opacity .4s; }

@@ -1,0 +1,14 @@
+.pre { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.pre__top, .pre__bot { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--obsidian); }
+.pre__top { top: 0; }
+.pre__bot { bottom: 0; }
+.pre__inner { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.4rem; padding: 0 var(--gutter); color: var(--ivory); }
+.pre__brand { display: flex; font-size: clamp(3.5rem, 13vw, 12rem); line-height: .8; letter-spacing: -.02em; }
+.ch-mask { display: inline-block; overflow: hidden; padding: .02em .01em .05em; }
+.ch-mask .ch { display: inline-block; }
+.pre__line { display: block; width: min(64vw, 44rem); height: 1px; background: var(--gold); transform-origin: 0 50%; }
+.pre__meta { width: min(64vw, 44rem); display: flex; justify-content: space-between; gap: 1rem; overflow: hidden; color: var(--ivory-dim); }
+.pre__meta > * { display: block; }
+.pre__num { color: var(--gold); font-variant-numeric: tabular-nums; }
+html.is-loading, html.is-loading body { overflow: hidden; }
+@media (max-width: 599px) { .pre__meta span:first-child { max-width: 60%; } }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { gsap, MQ, useSectionMotion } from "../lib/motion";
+import { gsap, MQ, riseChars, splitChars, useSectionMotion } from "../lib/motion";
 import { GRADES, SITE } from "../content/site";
 import type { GradeId } from "./Specs";
 import "./Inquiry.css";
@@ -18,7 +18,7 @@ export default function Inquiry({ grade, onGrade }: { grade: GradeId; onGrade: (
   useSectionMotion(ref, (mm, el) => {
     const q = gsap.utils.selector(el);
     mm.add(MQ.motion, () => {
-      gsap.from(q(".inquiry__title .mask > span"), { yPercent: 108, duration: 1.3, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 70%" } });
+      riseChars(splitChars(q(".inquiry__title .mask > span")), { scrollTrigger: { trigger: el, start: "top 70%" } });
       gsap.from(q(".field, .choice, .inquiry__send"), { opacity: 0, y: 20, duration: 0.8, stagger: 0.05, scrollTrigger: { trigger: q("form")[0], start: "top 80%" } });
     });
   });

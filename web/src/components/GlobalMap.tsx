@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { gsap, MQ, useSectionMotion } from "../lib/motion";
+import { gsap, MQ, riseChars, splitChars, useSectionMotion } from "../lib/motion";
 import { MARKETS, type MarketId } from "../content/site";
 import dots from "../content/worldDots.json";
 import "./GlobalMap.css";
@@ -25,12 +25,24 @@ export default function GlobalMap() {
 
   useSectionMotion(ref, (mm, el) => {
     const q = gsap.utils.selector(el);
-    mm.add(MQ.motion, () => {
+    mm.add(MQ.mobile, () => {
       const tl = gsap.timeline({ scrollTrigger: { trigger: q(".map")[0], start: "top 75%" } });
       tl.from(q(".map__land"), { opacity: 0, duration: 1.4, ease: "power1.inOut" })
         .from(q(".map__arc"), { strokeDashoffset: 1, duration: 1.6, stagger: 0.12, ease: "power2.inOut" }, 0.5)
         .from(q(".map__hub"), { opacity: 0, duration: 0.6, stagger: 0.08 }, 1.4);
-      gsap.from(q(".global__title .mask > span"), { yPercent: 108, duration: 1.3, stagger: 0.12, ease: "expo.out", scrollTrigger: { trigger: q(".global__title")[0], start: "top 80%" } });
+    });
+    // Desktop: the camera starts close on Thailand and pulls back to the world while the routes draw out, tied to the scroll
+    mm.add(MQ.desktop, () => {
+      const origin = `${((TH[0] - 0) / 360) * 100}% ${((TH[1] - 6) / 124) * 100}%`;
+      gsap.timeline({ scrollTrigger: { trigger: q(".map")[0], start: "top 90%", end: "bottom 60%", scrub: 1 } })
+        .fromTo(q(".map svg"), { scale: 3.2, transformOrigin: origin }, { scale: 1, ease: "power2.inOut", duration: 1 }, 0)
+        .from(q(".map__land"), { opacity: 0.2, duration: 0.4, ease: "none" }, 0)
+        .from(q(".map__arc"), { strokeDashoffset: 1, duration: 0.45, stagger: 0.07, ease: "none" }, 0.35)
+        .from(q(".map__hub"), { opacity: 0, scale: 0, transformOrigin: "50% 50%", duration: 0.2, stagger: 0.05 }, 0.6)
+        .from(q(".market"), { opacity: 0, x: -30, duration: 0.3, stagger: 0.06 }, 0.2);
+    });
+    mm.add(MQ.motion, () => {
+      riseChars(splitChars(q(".global__title .mask > span")), { scrollTrigger: { trigger: q(".global__title")[0], start: "top 80%" } });
     });
   });
 

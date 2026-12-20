@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { gsap, MQ, useSectionMotion } from "../lib/motion";
+import { gsap, MQ, splitChars, useSectionMotion } from "../lib/motion";
 import { NAV, PRODUCTS, SITE, SPEC } from "../content/site";
 import "./Footer.css";
 
@@ -8,8 +8,16 @@ export default function Footer() {
   useSectionMotion(ref, (mm, el) => {
     const q = gsap.utils.selector(el);
     mm.add(MQ.motion, () => {
-      gsap.from(q(".footer__big .mask > span"), { yPercent: 110, duration: 1.5, stagger: 0.14, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 75%" } });
+      // the closing line assembles letter by letter as the page runs out
+      gsap.from(splitChars(q(".footer__big .mask > span")), {
+        yPercent: 120, rotateX: -70, transformOrigin: "50% 100% -0.3em", ease: "power3.out", stagger: { each: 0.03 },
+        scrollTrigger: { trigger: q(".footer__big")[0], start: "top 95%", end: "bottom 70%", scrub: 0.8 },
+      });
       gsap.fromTo(q(".footer__light"), { opacity: 0 }, { opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom bottom", scrub: true } });
+    });
+    mm.add(MQ.desktop, () => {
+      // the footer rises from under the page instead of scrolling in with it
+      gsap.fromTo(q(".footer__inner"), { yPercent: -28 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom bottom", scrub: true } });
     });
   });
 
@@ -23,6 +31,7 @@ export default function Footer() {
   return (
     <footer className="footer" ref={ref}>
       <div className="footer__light" aria-hidden="true" />
+      <div className="footer__inner">
       <p className="footer__big display" aria-label="From Thailand. For the world.">
         <span className="mask"><span>From Thailand.</span></span>
         <span className="mask"><span className="it">For the world.</span></span>
@@ -59,6 +68,7 @@ export default function Footer() {
       <div className="footer__base">
         <span>© {new Date().getFullYear()} {SITE.brand}</span>
         <nav aria-label="Footer">{NAV.map((n) => <a key={n.id} href={`#${n.id}`}>{n.label}</a>)}<a href="#top">Back to top</a></nav>
+      </div>
       </div>
     </footer>
   );
