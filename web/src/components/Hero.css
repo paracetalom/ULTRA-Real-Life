@@ -1,18 +1,24 @@
 .hero { position: relative; background: #170f08; }
 .hero__stage {
-  --mx: 55; --my: 45;
   /* photo box: full width, pinned to the spec bar, image ratio 1672 / 665 */
   --ph-w: 100vw; --ph-h: calc(100vw / 2.514); --ph-bottom: 92px;
   position: relative; height: 100svh; min-height: 640px; overflow: hidden; isolation: isolate; background: #170f08;
 }
 .hero__light {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(42vmax 32vmax at calc(var(--mx) * 1%) calc(var(--my) * 1%), rgba(179, 138, 82, .16), transparent 70%);
+  position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; mix-blend-mode: screen;
+}
+/* the lamp on the wall behind the headline: a small hot core inside a wide pool (moved, never repainted) */
+.hero__light::before {
+  content: ""; position: absolute; left: -36vmax; top: -28vmax; width: 72vmax; height: 56vmax; will-change: transform;
+  transform: translate(var(--lx, 55vw), var(--ly, 40vh));
+  background:
+    radial-gradient(11vmax 10vmax, rgba(255, 206, 138, .2), transparent 72%),
+    radial-gradient(closest-side, rgba(196, 142, 78, .34), rgba(120, 78, 40, .14) 58%, transparent);
 }
 .hero__photo { position: absolute; left: calc(50% - var(--ph-w) / 2); bottom: var(--ph-bottom); width: var(--ph-w); height: var(--ph-h); overflow: hidden; pointer-events: none; transform-origin: 50% 75%; }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 75%; }
 .hero__photo--back { z-index: 1; }
-.hero__photo--back img {
+.hero__photo--back .lit {
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%), linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
   -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, transparent 0%, #000 30%), linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%); mask-composite: intersect;
 }
@@ -60,3 +66,6 @@
   .hero__specs > div:nth-child(3) { padding-left: 0; border-left: 0; }
   .hero__specs dd span { display: none; }
 }
+
+.hero.is-set .hero__title .mask { overflow: visible; }
+.dust { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }

@@ -63,3 +63,10 @@ ul, ol { padding: 0; list-style: none; }
 
 /* split headline words (see splitChars): give the letters depth for their tilt-in */
 .wd { perspective: 900px; }
+
+/* a highlight slides over the button under the pointer */
+.btn:not(.float-cta) { position: relative; }
+.btn { isolation: isolate; overflow: hidden; }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .5s var(--ease-cine); pointer-events: none;
+  background: radial-gradient(7rem 4.5rem at var(--bx, 50%) var(--by, 50%), rgba(255, 240, 208, .85), transparent 72%); }
+.btn:hover::before { opacity: 1; }

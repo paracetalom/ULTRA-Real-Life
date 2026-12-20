@@ -1,0 +1,10 @@
+/* Daylight on the ivory pages: a warm pool of sun with the shadow of tamarind leaves moving through it.
+   --sun runs from -1 (morning) to 1 (afternoon); the Specs section drives it with the scroll. */
+.sunlight { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.sunlight__pool { position: absolute; left: 50%; top: -12%; width: 92vmax; height: 110vmax; margin-left: -46vmax; will-change: transform;
+  transform: translateX(calc(var(--sun, .3) * -30vw)); background: radial-gradient(closest-side, #fffaf0, rgba(255, 250, 240, 0)); }
+.sunlight__leaf { position: absolute; max-width: none; mix-blend-mode: multiply; will-change: transform; }
+.sunlight__leaf--far { width: 74vmax; right: -16vmax; top: -14vmax; opacity: .55; }
+.sunlight__leaf--near { width: 60vmax; left: -22vmax; bottom: -12vmax; }
+.sunlight--corner .sunlight__leaf--near { display: none; }
+.sunlight--corner .sunlight__leaf--far { right: auto; left: -14vmax; top: auto; bottom: -22vmax; opacity: .8; }

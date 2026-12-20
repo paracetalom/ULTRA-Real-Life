@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { gsap, MQ, useSectionMotion } from "../lib/motion";
 import { GRADES, SPEC } from "../content/site";
+import Sunlight from "./Sunlight";
 import "./Specs.css";
 
 export type GradeId = (typeof GRADES)[number]["id"];
@@ -23,7 +24,7 @@ export default function Specs({ grade, onGrade }: { grade: GradeId; onGrade: (g:
     mm.add(MQ.motion, () => {
       q(".fig").forEach((f) => {
         const st = { trigger: f, start: "top 82%" };
-        gsap.from(f.querySelectorAll(".mask > span"), { yPercent: 110, duration: 1.2, ease: "expo.out", scrollTrigger: st });
+        gsap.from(f.querySelectorAll(".mask > span"), { yPercent: 110, duration: 1.2, ease: "expo.out", scrollTrigger: st, onComplete: () => f.classList.add("is-set") });
         gsap.from(f.querySelector(".fig__rule"), { scaleX: 0, duration: 1.2, ease: "expo.inOut", scrollTrigger: st });
         // numbers count up to their real value as they rise
         const val = f.querySelector<HTMLElement>(".fig__val[data-n]");
@@ -33,6 +34,11 @@ export default function Specs({ grade, onGrade }: { grade: GradeId; onGrade: (g:
         }
       });
       gsap.from(q(".box-draw .outline"), { strokeDashoffset: 1, duration: 1.8, ease: "power2.inOut", stagger: 0.05, scrollTrigger: { trigger: q(".box-draw")[0], start: "top 85%" } });
+    });
+    // a sundial: as the page scrolls the sun crosses it and the shadows of the numbers swing round
+    mm.add(MQ.motion, () => {
+      gsap.fromTo(q(".fig__num, .sunlight__pool"), { "--sun": -1 }, { "--sun": 1, ease: "none", scrollTrigger: { trigger: el, start: "top 60%", end: "bottom 40%", scrub: 0.8 } });
+      gsap.from(q(".sunlight"), { opacity: 0, ease: "none", scrollTrigger: { trigger: el, start: "top 55%", end: "top 15%", scrub: true } });
     });
     mm.add(MQ.desktop, () => {
       // the page brightens from obsidian to ivory as the spec sheet arrives
@@ -51,6 +57,7 @@ export default function Specs({ grade, onGrade }: { grade: GradeId; onGrade: (g:
 
   return (
     <section className="specs" ref={ref} aria-labelledby="specs-title">
+      <Sunlight />
       <header className="specs__head">
         <p className="tech specs__kicker">Specification</p>
         <h2 className="specs__title" id="specs-title">{SPEC.product}</h2>

@@ -2,7 +2,10 @@ import { useRef } from "react";
 import { gsap, MQ, riseChars, splitChars, useSectionMotion } from "../lib/motion";
 import pallets from "../assets/photos/pallets.webp";
 import reefer from "../assets/photos/reefer.webp";
+import LitPhoto from "./LitPhoto";
 import "./Quality.css";
+
+const LOOK = { ambient: 0.34, strength: 1.3, reach: 0.55 };
 
 const LEDGER = [
   { k: "Origin", v: "Product of Thailand." },
@@ -28,8 +31,8 @@ export default function Quality() {
     mm.add(MQ.desktop, () => {
       // and back to night as the cartons leave the spec sheet
       gsap.fromTo(el, { backgroundColor: "#f2e8d7" }, { backgroundColor: "#100c09", ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 45%", scrub: true } });
-      gsap.fromTo(q(".quality__pallets img"), { scale: 1.25 }, { scale: 1, ease: "none", scrollTrigger: { trigger: q(".quality__pallets")[0], start: "top bottom", end: "bottom top", scrub: true } });
-      gsap.fromTo(q(".quality__pallets img"), { yPercent: -8 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+      gsap.fromTo(q(".quality__pallets .lit"), { scale: 1.25 }, { scale: 1, ease: "none", scrollTrigger: { trigger: q(".quality__pallets")[0], start: "top bottom", end: "bottom top", scrub: true } });
+      gsap.fromTo(q(".quality__pallets .lit"), { yPercent: -8 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
       gsap.fromTo(q(".quality__reefer"), { yPercent: 20 }, { yPercent: -20, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
     });
   });
@@ -41,11 +44,11 @@ export default function Quality() {
         <span className="mask"><span className="it">that travels.</span></span>
       </h2>
       <figure className="quality__pallets">
-        <img src={pallets} alt="Pallets stacked with printed sweet tamarind cartons in a warehouse" loading="lazy" />
+        <LitPhoto look={LOOK} src={pallets} alt="Pallets stacked with printed sweet tamarind cartons in a warehouse" />
         <figcaption className="tech">Cartons palletised for loading</figcaption>
       </figure>
       <figure className="quality__reefer">
-        <img src={reefer} alt="Cartons loaded inside an open reefer container" loading="lazy" />
+        <LitPhoto look={LOOK} src={reefer} alt="Cartons loaded inside an open reefer container" />
         <figcaption className="tech">Loading a 40ft reefer</figcaption>
       </figure>
       <dl className="ledger">

@@ -41,3 +41,13 @@
 }
 .box-draw .cartons rect { fill: var(--gold); fill-opacity: .42; stroke: none; transform-box: fill-box; transform-origin: 50% 100%; }
 .fig__val { display: inline; }
+
+.specs { position: relative; isolation: isolate; }
+.specs__head, .specs__figs { position: relative; z-index: 1; }
+.fig.is-set .mask { overflow: visible; }
+.fig__num {
+  --sx: calc(var(--sun, .4) * .3em);
+  text-shadow:
+    calc(var(--sx) * .15) .025em .014em rgba(89, 50, 31, .24), calc(var(--sx) * .5) .08em .04em rgba(89, 50, 31, .17), var(--sx) .16em .09em rgba(89, 50, 31, .16);
+}
+@media (prefers-reduced-motion: reduce) { .fig .mask { overflow: visible; } }

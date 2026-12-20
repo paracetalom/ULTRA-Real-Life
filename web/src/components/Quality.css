@@ -5,7 +5,7 @@
 .quality__title { grid-column: 1 / 9; grid-row: 1; font-size: var(--t-display-2); position: relative; z-index: 2; }
 .quality__title .mask:last-child { padding-left: .9em; color: var(--gold); }
 .quality__pallets { grid-column: 7 / 13; grid-row: 1 / 3; margin-top: 18vh; height: min(92vh, 860px); overflow: hidden; position: relative; z-index: 1; }
-.quality__pallets img { width: 100%; height: 116%; margin-top: -8%; object-fit: cover; }
+.quality__pallets .lit { height: 116%; margin-top: -8%; }
 .quality__pallets figcaption, .quality__reefer figcaption { position: absolute; left: 1rem; bottom: 1rem; color: var(--ivory); text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 .quality__reefer { grid-column: 6 / 9; grid-row: 2; align-self: end; aspect-ratio: 4 / 5; overflow: hidden; position: relative; z-index: 2; margin-bottom: -6vh; box-shadow: 0 0 0 10px var(--obsidian); }
 .quality__reefer img { width: 100%; height: 100%; object-fit: cover; }

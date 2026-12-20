@@ -79,6 +79,7 @@ export default function GlobalMap() {
             {(Object.keys(HUBS) as MarketId[]).map((k) => (
               <g key={k} className={`map__route route-${k}`}>
                 {HUBS[k].map((h) => <path key={h.name} className="map__arc" pathLength={1} d={arc(TH, h.at)} />)}
+                {HUBS[k].map((h, i) => <path key={h.name + "-ship"} className="map__ship" style={{ animationDelay: `${-i * 2.3}s` }} pathLength={1} d={arc(TH, h.at)} />)}
                 {HUBS[k].map((h) => (
                   <g key={h.name + "-hub"} className="map__hub">
                     <circle cx={h.at[0]} cy={h.at[1]} r={1.3} />

@@ -1,6 +1,6 @@
 import { gsap, MQ } from "./motion";
 
-/** Buttons lean toward the pointer and spring back when it leaves. Fine pointers only. */
+/** Buttons lean toward the pointer, catch its light (--bx, --by), and spring back when it leaves. Fine pointers only. */
 export function startMagnetic(selector = ".btn") {
   const mm = gsap.matchMedia();
   mm.add(MQ.pointer, () => {
@@ -11,6 +11,7 @@ export function startMagnetic(selector = ".btn") {
       const y = gsap.quickTo(b, "y", { duration: 0.5, ease: "power3.out" });
       const move = (e: PointerEvent) => {
         const r = b.getBoundingClientRect();
+        b.style.setProperty("--bx", `${e.clientX - r.left}px`); b.style.setProperty("--by", `${e.clientY - r.top}px`);
         x((e.clientX - r.left - r.width / 2) * pull);
         y((e.clientY - r.top - r.height / 2) * pull * 1.4);
       };

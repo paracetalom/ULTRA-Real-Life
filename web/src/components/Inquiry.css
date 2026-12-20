@@ -42,3 +42,7 @@
   .row { grid-template-columns: minmax(0, 1fr); }
   .inquiry__send { width: 100%; justify-content: center; }
 }
+
+.inquiry { position: relative; isolation: isolate; }
+.inquiry__side { z-index: 1; }
+.inquiry__panel { position: relative; z-index: 1; }
