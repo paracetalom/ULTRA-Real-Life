@@ -1,0 +1,28 @@
+/* KHUNTEE design tokens */
+:root {
+  --obsidian: #100c09;
+  --earth: #21150f;
+  --tamarind: #59321f;
+  --ivory: #f2e8d7;
+  --gold: #b38a52;
+  --olive: #62664a;
+  --ivory-dim: rgba(242, 232, 215, 0.62);
+  --ivory-line: rgba(242, 232, 215, 0.16);
+  --ink-line: rgba(33, 21, 15, 0.18);
+
+  --serif: "Bodoni Moda Variable", "Bodoni 72", Didot, Georgia, serif;
+  --sans: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+
+  /* type scale: modular 1.25 for text, viewport-driven for display */
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-md: 1.0625rem;
+  --t-lg: 1.375rem;
+  --t-xl: clamp(1.75rem, 2.6vw, 2.5rem);
+  --t-display: clamp(3.25rem, 11.2vw, 13rem);
+  --t-display-2: clamp(2.75rem, 8vw, 9.5rem);
+  --t-number: clamp(4.5rem, 13vw, 14rem);
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --ease-cine: cubic-bezier(0.7, 0, 0.2, 1);
+}
