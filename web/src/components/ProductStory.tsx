@@ -51,7 +51,7 @@ export default function ProductStory() {
       return () => ScrollTrigger.removeEventListener("scrollEnd", settle);
     });
     // each frame throws its shadow away from the lamp
-    mm.add(MQ.motion, () => {
+    mm.add("all", () => {
       const offs = q(".frame__img").map((f) => trackLamp(f as HTMLElement));
       return () => offs.forEach((f) => f());
     });

@@ -50,4 +50,4 @@
   text-shadow:
     calc(var(--sx) * .15) .025em .014em rgba(89, 50, 31, .24), calc(var(--sx) * .5) .08em .04em rgba(89, 50, 31, .17), var(--sx) .16em .09em rgba(89, 50, 31, .16);
 }
-@media (prefers-reduced-motion: reduce) { .fig .mask { overflow: visible; } }
+.calm .fig .mask { overflow: visible; }

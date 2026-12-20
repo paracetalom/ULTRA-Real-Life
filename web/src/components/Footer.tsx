@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { gsap, MQ, splitChars, useSectionMotion } from "../lib/motion";
 import { NAV, PRODUCTS, SITE, SPEC } from "../content/site";
 import { castLetters, trackLamp } from "../lib/lamp";
+import MotionSwitch from "./MotionSwitch";
 import "./Footer.css";
 
 export default function Footer() {
@@ -17,6 +18,11 @@ export default function Footer() {
       });
       gsap.fromTo(q(".footer__light"), { opacity: 0 }, { opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom bottom", scrub: true } });
       // and the lamp is still there, picking out the letters it passes
+      const offs = [castLetters(chars, { shade: 0.55, reach: 0.5, shadow: false }), trackLamp(q(".footer__light")[0] as HTMLElement)];
+      return () => offs.forEach((f) => f());
+    });
+    mm.add(MQ.calm, () => {
+      const chars = splitChars(q(".footer__big .mask > span")) as HTMLElement[];
       const offs = [castLetters(chars, { shade: 0.55, reach: 0.5, shadow: false }), trackLamp(q(".footer__light")[0] as HTMLElement)];
       return () => offs.forEach((f) => f());
     });
@@ -72,7 +78,7 @@ export default function Footer() {
       </div>
       <div className="footer__base">
         <span>© {new Date().getFullYear()} {SITE.brand}</span>
-        <nav aria-label="Footer">{NAV.map((n) => <a key={n.id} href={`#${n.id}`}>{n.label}</a>)}<a href="#top">Back to top</a></nav>
+        <nav aria-label="Footer">{NAV.map((n) => <a key={n.id} href={`#${n.id}`}>{n.label}</a>)}<MotionSwitch /><a href="#top">Back to top</a></nav>
       </div>
       </div>
     </footer>

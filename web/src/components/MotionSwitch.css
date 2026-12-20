@@ -1,0 +1,8 @@
+.motion { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font: inherit; }
+.motion:hover { color: var(--ivory); }
+.motion--offer {
+  position: absolute; z-index: 7; top: 5.2rem; right: var(--gutter); display: inline-flex; align-items: center; gap: .7rem; min-height: 44px;
+  font: 500 var(--t-sm)/1 var(--sans); color: var(--gold);
+}
+.motion--offer svg { width: 10px; height: 12px; fill: currentColor; }
+@media (max-width: 899px) { .motion--offer { top: 4.4rem; right: auto; left: var(--gutter); } }

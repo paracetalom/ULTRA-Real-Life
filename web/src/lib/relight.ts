@@ -10,13 +10,14 @@ uniform vec4 crop;    // object-fit: cover -> offset.xy, size.zw in photo space
 uniform float aspect; // photo width / height
 uniform vec2 lamp;    // photo space, y in 0..1, x in 0..aspect
 uniform vec3 look;    // ambient, strength, reach
-uniform float power, height, hasRelief, cutout, wetFrom;
+uniform float power, height, hasRelief, cutout, wetFrom, feather;
 
 vec3 lin(vec3 c){ return c * c; }
 
 void main(){
   vec2 uv = crop.xy + v * crop.zw;
   vec4 src = texture2D(photo, uv);
+  if (src.a < .01) { gl_FragColor = vec4(0.); return; }
   float alpha = src.a;
   vec3 base = lin(src.rgb);
   vec2 q = vec2(uv.x * aspect, uv.y);
@@ -44,8 +45,8 @@ void main(){
     vec2 dir = normalize(way + 1e-5);
     float rise = (.42 - h0) / max(length(way), .12);
     float jitter = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
-    for (int i = 0; i < 18; i++) {
-      float s = run * (float(i) + .35 + jitter) / 18.;
+    for (int i = 0; i < 12; i++) {
+      float s = run * (float(i) + .35 + jitter) / 12.;
       vec2 at = q + dir * s;
       float h = texture2D(relief, vec2(at.x / aspect, at.y)).b * height;
       block = max(block, (h - h0 - rise * s - .006) / (.012 + s * .22));
@@ -65,10 +66,11 @@ void main(){
   vec3 c = base * (cool * look.x * mix(.35, 1., power) + warm * key) + warm * spec * fall * power;
   c = c * (1. + c * .12) / (1. + c * .38);          // soft shoulder, keeps the shell from burning out
   c = max(mix(vec3(dot(c, vec3(.3, .59, .11))), c, 1.1), 0.);
+  if (feather > .5) alpha *= min(v.y / .3, 1.) * min(min(v.x, 1. - v.x) / .1, 1.);
   gl_FragColor = vec4(sqrt(c) * alpha, alpha);
 }`;
 
-export type Look = { /** the photo is a loose cut-out: drop the bits of dark background around the subject */ cutout?: boolean; ambient?: number; strength?: number; reach?: number; height?: number; /** lowest relief that may shine: keeps dark gaps from glinting */ wetFrom?: number };
+export type Look = { /** fade the top and side edges of the photo into the page */ feather?: boolean; /** the photo is a loose cut-out: drop the bits of dark background around the subject */ cutout?: boolean; ambient?: number; strength?: number; reach?: number; height?: number; /** lowest relief that may shine: keeps dark gaps from glinting */ wetFrom?: number };
 
 export class Relight {
   private gl: WebGLRenderingContext;
@@ -99,7 +101,7 @@ export class Relight {
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const p = gl.getAttribLocation(prog, "p");
     gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ["photo", "relief", "crop", "aspect", "lamp", "look", "power", "height", "hasRelief", "cutout", "wetFrom"]) this.u[n] = gl.getUniformLocation(prog, n);
+    for (const n of ["photo", "relief", "crop", "aspect", "lamp", "look", "power", "height", "hasRelief", "cutout", "wetFrom", "feather"]) this.u[n] = gl.getUniformLocation(prog, n);
     this.texture(0, photo);
     if (relief) this.texture(1, relief);
     gl.uniform1i(this.u.photo, 0); gl.uniform1i(this.u.relief, relief ? 1 : 0);
@@ -107,6 +109,7 @@ export class Relight {
     gl.uniform1f(this.u.aspect, photo.naturalWidth / photo.naturalHeight);
     gl.uniform3f(this.u.look, look.ambient ?? 0.5, look.strength ?? 1.2, look.reach ?? 0.8);
     gl.uniform1f(this.u.cutout, look.cutout ? 1 : 0);
+    gl.uniform1f(this.u.feather, look.feather ? 1 : 0);
     gl.uniform1f(this.u.wetFrom, look.wetFrom ?? 0);
     gl.uniform1f(this.u.height, look.height ?? 0.1);
   }
@@ -120,10 +123,10 @@ export class Relight {
   }
 
   /** Draws with the lamp at a viewport position. Does nothing when neither the lamp nor the photo has moved. */
-  draw(lampX: number, lampY: number, power: number, box: DOMRect) {
+  draw(lampX: number, lampY: number, power: number, box: DOMRect, quality = 1) {
     if (this.dead || !box.width || !box.height) return;
     const { gl, canvas, photo } = this;
-    const key = [lampX, lampY, box.x, box.y, box.width, box.height].map((n) => n.toFixed(0)).join() + power.toFixed(3);
+    const key = [(lampX - box.x) / 2, (lampY - box.y) / 2, box.width / 4, box.height / 4].map((n) => n.toFixed(0)).join() + power.toFixed(3) + quality;
     if (key === this.last) return;
     this.last = key;
 
@@ -131,7 +134,7 @@ export class Relight {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     const s = Math.max(w / iw, h / ih), cw = w / (iw * s), ch = h / (ih * s);
     // no sharper than the photo itself: more pixels would only cost battery
-    const res = Math.min(devicePixelRatio || 1, 2, Math.max(1, 1 / s));
+    const res = Math.min(devicePixelRatio || 1, 2, Math.max(1, 1 / s)) * quality;
     const size = `${Math.round(w * res)}x${Math.round(h * res)}`;
     if (size !== this.size) {
       this.size = size;

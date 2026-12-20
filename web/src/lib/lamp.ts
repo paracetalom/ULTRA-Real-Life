@@ -1,9 +1,20 @@
-import { gsap, MQ } from "./motion";
+import { calm, gsap } from "./motion";
 
 /** The one light of the night sections. Everything that is lit (photos, headline letters, glows, dust)
  *  reads this position, so highlights and shadows always agree with each other.
  *  x, y are viewport pixels. `power` is the brightness of the hero lamp (0 = off), raised by the opening. */
 export const lamp = { x: 0, y: 0, power: 1 };
+
+/** Sharpness of the relit photos, 1 to 0.5. Lowered step by step on computers that cannot keep up. */
+export const quality = { scale: 1 };
+let slow = 0, seen = 0;
+function watchSpeed(dt: number) {
+  if (dt > 120) return; // a hidden tab or a loading hiccup, not a slow computer
+  seen++; if (dt > 18.5) slow++;
+  if (seen < 50) return;
+  if (slow > 20 && quality.scale > 0.5) quality.scale = Math.max(0.5, quality.scale - 0.2);
+  seen = slow = 0;
+}
 
 type Listener = (moved: boolean) => void;
 const listeners = new Set<Listener>();
@@ -17,19 +28,23 @@ export const holdLamp = (at: { x: number; y: number } | null) => { held = at; };
 function target(t: number) {
   if (held) return { x: held.x * innerWidth, y: held.y * innerHeight };
   if (pointer && t - pointer.t < 6) return pointer;
+  if (calm) return pointer ?? { x: innerWidth * 0.46, y: innerHeight * 0.36 }; // stays where it was left
   // nobody is pointing (or it is a touch screen): the lamp drifts slowly on its own
   const wide = innerWidth > 899;
   return { x: innerWidth * (0.5 + (wide ? 0.3 : 0.42) * Math.sin(t * 0.42)), y: innerHeight * (0.4 + 0.1 * Math.sin(t * 0.67 + 1)) };
 }
 
+let moving = false;
 let px = -1, py = -1, pp = -1;
 const tick = (t: number, dt: number) => {
+  if (moving) watchSpeed(dt);
   const to = target(t);
   const k = held ? 1 : 1 - Math.exp(-dt / 260);
   lamp.x += (to.x - lamp.x) * k;
   lamp.y += (to.y - lamp.y) * k;
   const moved = Math.abs(lamp.x - px) + Math.abs(lamp.y - py) > 0.4 || lamp.power !== pp;
   if (moved) { px = lamp.x; py = lamp.y; pp = lamp.power; }
+  moving = moved;
   listeners.forEach((f) => f(moved));
 };
 const onPointer = (e: PointerEvent) => { if (e.pointerType === "mouse") pointer = { x: e.clientX, y: e.clientY, t: gsap.ticker.time }; };
@@ -49,18 +64,17 @@ export function onLamp(f: Listener) {
   };
 }
 
-export const motionOk = () => matchMedia(MQ.motion).matches;
-
 /** Headline letters catch the lamp: near ones are bright, far ones fall into shade,
  *  and each throws a soft shadow away from the light. */
 export function castLetters(chars: HTMLElement[], { reach = 0.62, shade = 0.5, shadow = true } = {}) {
   let last = "", frame = 0;
   const tints = chars.map((c) => getComputedStyle(c).color.match(/[\d.]+/g)!.slice(0, 3).map(Number));
   return onLamp(() => {
-    if (frame++ % 2) return; // 30 repaints a second are plenty for type
+    if (frame++ % 3) return; // type does not need a repaint on every frame
     const host = chars[0]?.getBoundingClientRect();
     if (!host || host.bottom < -300 || host.top > innerHeight + 300) return;
-    const key = `${lamp.x | 0},${lamp.y | 0},${host.x | 0},${host.y | 0},${host.width | 0},${lamp.power.toFixed(2)}`;
+    // small changes are invisible but every update repaints the headline, so go in steps
+    const key = [lamp.x - host.x, lamp.y - host.y, host.width * 6].map((n) => Math.round(n / 6)).join() + lamp.power.toFixed(2);
     if (key === last) return;
     last = key;
     const boxes = chars.map((c) => c.getBoundingClientRect());

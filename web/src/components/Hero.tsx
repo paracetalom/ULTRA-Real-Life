@@ -7,9 +7,11 @@ import Dust from "./Dust";
 import photo from "../assets/photos/hero-studio.webp";
 import front from "../assets/photos/hero-studio-fg.webp";
 import relief from "../assets/relief/hero-studio.webp";
+import MotionSwitch from "./MotionSwitch";
 import "./Hero.css";
 
 const LOOK = { ambient: 0.27, strength: 2.1, reach: 0.75, height: 0.2, wetFrom: 0.45 };
+const PLATE = { ...LOOK, feather: true };
 const CUTOUT = { ...LOOK, cutout: true };
 const fmt = (n: number) => n.toLocaleString("en-US");
 
@@ -46,6 +48,14 @@ export default function Hero() {
       return () => { alive = false; unlight.forEach((f) => f()); holdLamp(null); lamp.power = 1; el.classList.remove("is-set"); };
     });
 
+    // Calm: nothing travels, but the lamp still answers the pointer
+    mm.add(MQ.calm, () => {
+      const chars = splitChars(q(".hero__title .mask > span")) as HTMLElement[];
+      const offs = [trackLamp(q(".hero__light")[0] as HTMLElement), castLetters(chars)];
+      el.classList.add("is-set");
+      return () => { offs.forEach((f) => f()); el.classList.remove("is-set"); };
+    });
+
     // Scroll: camera pushes into the pods while the headline parts and the scene fades to black
     mm.add(MQ.desktop, () => {
       const tl = gsap.timeline({
@@ -58,7 +68,7 @@ export default function Hero() {
         .to(q(".hero__l2"), { xPercent: 10, ease: "none" }, 0)
         .to(q(".hero__title"), { yPercent: -6, ease: "none" }, 0)
         .to(q(".anno, .hero__specs"), { opacity: 0, ease: "none", duration: 0.35 }, 0.05)
-        .to(q(".hero__veil"), { opacity: 1, ease: "none", duration: 0.2 }, 0.3);
+        .to(q(".hero__veil"), { opacity: 0.7, ease: "none", duration: 0.65 }, 0.35);
     });
   });
 
@@ -67,7 +77,7 @@ export default function Hero() {
       <div className="hero__stage">
         {/* Same photo twice: the back plate sits behind the headline, the cut-out pods sit in front of it */}
         <div className="hero__photo hero__photo--back">
-          <LitPhoto hero src={photo} relief={relief} look={LOOK} alt="Whole Thai sweet tamarind pods with one pod opened to show the brown pulp, on a dark table with tamarind leaves" fetchPriority="high" />
+          <LitPhoto hero src={photo} relief={relief} look={PLATE} alt="Whole Thai sweet tamarind pods with one pod opened to show the brown pulp, on a dark table with tamarind leaves" fetchPriority="high" />
         </div>
 
         {/* the lamp's glow on the wall, behind the headline */}
@@ -85,6 +95,7 @@ export default function Hero() {
         <div className="anno anno--a" aria-hidden="true"><span className="anno__text tech">Product of Thailand</span><span className="anno__line" /></div>
         <div className="anno anno--b" aria-hidden="true"><span className="anno__line" /><span className="anno__text tech">40 ft reefer · {fmt(SPEC.kgPerContainer)} kg / container</span></div>
 
+        <MotionSwitch offer />
         <dl className="hero__specs">
           <div><dt>Grade</dt><dd>Size B <span>small pods</span></dd></div>
           <div><dt>Carton</dt><dd>{SPEC.cartonKg} kg</dd></div>

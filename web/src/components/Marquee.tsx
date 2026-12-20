@@ -1,12 +1,12 @@
 import { useRef } from "react";
-import { gsap, ScrollTrigger, useSectionMotion } from "../lib/motion";
+import { gsap, MQ, ScrollTrigger, useSectionMotion } from "../lib/motion";
 import "./Marquee.css";
 
 /** A slow band of words that speeds up, reverses and leans with the direction and speed of scrolling. */
 export default function Marquee({ items, tone = "dark" }: { items: string[]; tone?: "dark" | "earth" }) {
   const ref = useRef<HTMLElement>(null);
   useSectionMotion(ref, (mm, el) => {
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add(MQ.motion, () => {
       const track = el.querySelector(".marquee__track") as HTMLElement;
       const loop = gsap.to(track, { xPercent: -50, duration: 38, ease: "none", repeat: -1 });
       const skew = gsap.quickTo(track, "skewX", { duration: 0.6, ease: "power3.out" });

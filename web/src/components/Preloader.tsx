@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { gsap, markIntroDone } from "../lib/motion";
+import { calm, gsap, markIntroDone } from "../lib/motion";
 import { SITE } from "../content/site";
 import "./Preloader.css";
 
@@ -11,7 +11,7 @@ const SEEN = "khunteeIntroSeen";
 export default function Preloader() {
   const ref = useRef<HTMLDivElement>(null);
   const [skip] = useState(() =>
-    matchMedia("(prefers-reduced-motion: reduce)").matches || !!location.hash);
+    calm || !!location.hash);
   const [gone, setGone] = useState(skip);
   const [quick] = useState(() => { try { return sessionStorage.getItem(SEEN) === "1"; } catch { return false; } });
 
