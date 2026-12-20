@@ -7,6 +7,7 @@
 .cursor.is-hot .cursor__ring { transform: scale(1.7); background: var(--ivory); }
 .cursor.is-word .cursor__ring { transform: scale(2.6); background: var(--ivory); }
 .cursor.is-word .cursor__label { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-@media (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor { display: none; } }
+@media (pointer: coarse) { .cursor { display: none; } }
+.calm .cursor { display: none; }
 .cursor.is-word { mix-blend-mode: normal; }
 .cursor.is-word .cursor__ring { border-color: var(--ivory); }

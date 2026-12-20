@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
-import { lamp, motionOk, onLamp } from "../lib/lamp";
+import { lamp, onLamp } from "../lib/lamp";
+import { calm } from "../lib/motion";
 
 /** Dust hanging in the hero: each speck is only visible while it floats through the lamp's light. */
 export default function Dust({ count = 70 }: { count?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    if (!motionOk()) return;
+    if (calm) return;
     const cv = ref.current!, c = cv.getContext("2d")!;
     let w = 0, h = 0, near = true;
     const dpr = Math.min(devicePixelRatio || 1, 2);

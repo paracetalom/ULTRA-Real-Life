@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ImgHTMLAttributes } from "react";
-import { lamp, motionOk, onLamp } from "../lib/lamp";
+import { lamp, onLamp, quality } from "../lib/lamp";
 import { Relight, type Look } from "../lib/relight";
 import "./LitPhoto.css";
 
@@ -15,13 +15,12 @@ type Props = ImgHTMLAttributes<HTMLImageElement> & {
 const ready = (img: HTMLImageElement) =>
   img.complete && img.naturalWidth ? Promise.resolve() : new Promise<void>((ok, no) => { img.addEventListener("load", () => ok(), { once: true }); img.addEventListener("error", no, { once: true }); });
 
-/** A photo lit by the shared lamp. Falls back to the plain photo for reduced motion or without WebGL. */
+/** A photo lit by the shared lamp. Falls back to the plain photo without WebGL. */
 export default function LitPhoto({ src, relief, look, hero = false, ...img }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = ref.current!;
-    if (!motionOk()) return;
     const photo = el.querySelector("img")!, canvas = el.querySelector("canvas")!;
     let alive = true, near = false, started = false, light: Relight | null = null, off = () => {};
 
@@ -34,9 +33,11 @@ export default function LitPhoto({ src, relief, look, hero = false, ...img }: Pr
         if (!alive) return;
         light = Relight.create(canvas, photo, map, look ?? {});
         if (!light) return;
+        // the two hero layers take turns, so each frame only draws one of them
+        let frame = look?.cutout ? 1 : 0;
         off = onLamp(() => {
-          if (!near) return;
-          light!.draw(lamp.x, lamp.y, hero ? lamp.power : 1, canvas.getBoundingClientRect());
+          if (!near || (hero && el.classList.contains("is-lit") && frame++ % 2)) return;
+          light!.draw(lamp.x, lamp.y, hero ? lamp.power : 1, canvas.getBoundingClientRect(), quality.scale);
           el.classList.add("is-lit");
         });
       } catch { /* the plain photo stays */ }

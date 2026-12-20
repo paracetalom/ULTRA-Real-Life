@@ -21,7 +21,7 @@
 .story__progress { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 2.2rem; height: 1px; background: var(--ivory-line); }
 .story__progress span { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
 
-@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+@media (max-width: 899px) {
   .story__track { flex-direction: column; align-items: stretch; height: auto; width: auto; gap: 4.5rem; padding: 6rem var(--gutter) 6rem; }
   .story__intro { width: auto; }
   .story__title { font-size: clamp(2.6rem, 12vw, 5rem); }
@@ -32,12 +32,18 @@
   .frame--wide .frame__img { aspect-ratio: 4 / 3; }
   .story__progress, .story__end { display: none; }
 }
-@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
-  .frame { max-width: 52vw; }
-  .frame:nth-of-type(even) { margin-left: auto; padding-left: 0; }
-  .frame:nth-of-type(odd) { padding-right: 0; }
+/* calm desktop: the same story laid out as one spread instead of a sideways journey */
+@media (min-width: 900px) {
+  .calm .story__track { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; row-gap: clamp(4rem, 10vh, 7rem); align-items: end; width: auto; height: auto; padding: clamp(6rem, 14vh, 10rem) var(--gutter); }
+  .calm .story__intro { grid-column: 1 / 7; width: auto; align-self: center; }
+  .calm .frame { margin: 0; align-self: end; }
+  .calm .frame .frame__img { width: 100%; height: auto; max-height: none; }
+  .calm .frame--tall { grid-column: 8 / 12; } .calm .frame--tall .frame__img { aspect-ratio: 4 / 5; }
+  .calm .frame--square { grid-column: 1 / 5; } .calm .frame--square .frame__img { aspect-ratio: 1; }
+  .calm .frame--portrait { grid-column: 5 / 8; } .calm .frame--portrait .frame__img { aspect-ratio: 3 / 4; }
+  .calm .frame--wide { grid-column: 8 / 13; } .calm .frame--wide .frame__img { aspect-ratio: 5 / 4; }
+  .calm .story__progress, .calm .story__end { display: none; }
 }
-
 .frame__img {
   /* offset from the frame's centre, pointing away from the lamp (see trackLamp) */
   --dx: clamp(-46px, calc((14vw - var(--lx, 0px)) * .07), 46px); --dy: clamp(-34px, calc((30vh - var(--ly, 0px)) * .09), 46px);

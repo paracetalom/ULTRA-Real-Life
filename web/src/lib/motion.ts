@@ -8,11 +8,38 @@ gsap.defaults({ ease: "power3.out" });
 
 export { gsap, ScrollTrigger, SplitText };
 
+/* ---- calm or full motion ----
+   The computer's "reduce motion" setting decides, until the visitor chooses on the page (MotionSwitch) or
+   through the address (?motion=on / ?motion=off). Calm keeps the lighting, which only answers the pointer,
+   and drops everything that travels by itself or with the scroll. CSS reads the same choice as html.calm. */
+const KEY = "khunteeMotion";
+export const calm = (() => {
+  const asked = new URLSearchParams(location.search).get("motion");
+  try {
+    if (asked === "on" || asked === "off") localStorage.setItem(KEY, asked);
+    const saved = localStorage.getItem(KEY);
+    if (saved) return saved === "off";
+  } catch { /* private mode */ }
+  return asked ? asked === "off" : matchMedia("(prefers-reduced-motion: reduce)").matches;
+})();
+document.documentElement.classList.toggle("calm", calm);
+
+export function setMotion(on: boolean) {
+  const url = new URL(location.href);
+  url.searchParams.delete("motion"); url.hash = "";
+  try { localStorage.setItem(KEY, on ? "on" : "off"); } catch { url.searchParams.set("motion", on ? "on" : "off"); }
+  // start again from the top, with the opening when motion was switched on
+  try { sessionStorage.removeItem("khunteeIntroSeen"); } catch { /* private mode */ }
+  location.replace(url);
+}
+
+const when = (query: string, wanted = !calm) => (wanted ? query : "not all");
 export const MQ = {
-  motion: "(prefers-reduced-motion: no-preference)",
-  desktop: "(min-width: 900px) and (prefers-reduced-motion: no-preference)",
-  mobile: "(max-width: 899px) and (prefers-reduced-motion: no-preference)",
-  pointer: "(pointer: fine) and (prefers-reduced-motion: no-preference)",
+  motion: when("all"),
+  calm: when("all", calm),
+  desktop: when("(min-width: 900px)"),
+  mobile: when("(max-width: 899px)"),
+  pointer: when("(pointer: fine)"),
 };
 
 /** Runs GSAP setup scoped to a section and cleans it up on unmount.
