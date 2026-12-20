@@ -1,14 +1,14 @@
 import { useRef } from "react";
 import { gsap, MQ, useSectionMotion } from "../lib/motion";
 import long from "../assets/photos/pods-long.webp";
-import pulp from "../assets/photos/pulp-hand.webp";
+import pulp from "../assets/photos/pod-opened.webp";
 import small from "../assets/photos/pods-b-carton.webp";
 import cartons from "../assets/photos/cartons-open.webp";
 import "./ProductStory.css";
 
 const FRAMES = [
   { src: long, shape: "tall", label: "The pod", text: "Curved, segmented pods in a thin, brittle shell.", alt: "Long whole sweet tamarind pods laid in rows in a carton" },
-  { src: pulp, shape: "square", label: "Opened", text: "Inside: soft, sticky pulp with a natural sweetness.", alt: "A hand holding an opened tamarind pod showing the reddish-brown pulp" },
+  { src: pulp, shape: "square", label: "Opened", text: "Inside: soft, sticky pulp with a natural sweetness.", alt: "An opened sweet tamarind pod showing the brown pulp inside the shell" },
   { src: small, shape: "portrait", label: "Size B", text: "Small pods, packed loose by weight.", alt: "A carton filled with small Size B sweet tamarind pods, split by a cardboard divider" },
   { src: cartons, shape: "wide", label: "Packed", text: "Into 13 kg cartons, ready for the reefer container.", alt: "Rows of open cartons filled with sweet tamarind pods in a packing house" },
 ];
