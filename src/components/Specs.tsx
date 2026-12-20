@@ -1,0 +1,79 @@
+import { useRef } from "react";
+import { gsap, MQ, useSectionMotion } from "../lib/motion";
+import { GRADES, SPEC } from "../content/site";
+import "./Specs.css";
+
+export type GradeId = (typeof GRADES)[number]["id"];
+const fmt = (n: number) => n.toLocaleString("en-US");
+/** Bodoni's comma reads like a full stop at display sizes, so big numbers get a sans comma. */
+const big = (n: number) => fmt(n).split(",").flatMap((part, i) => (i ? [<span className="c" key={i}>,</span>, part] : [part]));
+
+export default function Specs({ grade, onGrade }: { grade: GradeId; onGrade: (g: GradeId) => void }) {
+  const ref = useRef<HTMLElement>(null);
+  useSectionMotion(ref, (mm, el) => {
+    const q = gsap.utils.selector(el);
+    mm.add(MQ.motion, () => {
+      q(".fig").forEach((f) => {
+        gsap.from(f.querySelectorAll(".mask > span"), { yPercent: 110, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: f, start: "top 82%" } });
+        gsap.from(f.querySelector(".fig__rule"), { scaleX: 0, duration: 1.2, ease: "expo.inOut", scrollTrigger: { trigger: f, start: "top 82%" } });
+      });
+      gsap.from(q(".box-draw path, .box-draw line"), { strokeDashoffset: 1, duration: 1.8, ease: "power2.inOut", stagger: 0.05, scrollTrigger: { trigger: q(".box-draw")[0], start: "top 85%" } });
+    });
+  });
+
+  const g = GRADES.find((x) => x.id === grade)!;
+
+  return (
+    <section className="specs" ref={ref} aria-labelledby="specs-title">
+      <header className="specs__head">
+        <p className="tech specs__kicker">Specification</p>
+        <h2 className="specs__title" id="specs-title">{SPEC.product}</h2>
+        <div className="specs__grades" role="radiogroup" aria-label="Grade">
+          {GRADES.map((x) => (
+            <button key={x.id} type="button" role="radio" aria-checked={grade === x.id} className="grade" onClick={() => onGrade(x.id)}>
+              {x.label}{x.note && <span> ({x.note.toLowerCase()})</span>}
+            </button>
+          ))}
+        </div>
+        <p className="specs__note">Size A and Size B ship in the same carton and container format. Showing: <b>{g.label}{g.note ? `, ${g.note.toLowerCase()}` : ""}</b>.</p>
+      </header>
+
+      <div className="specs__figs">
+        <div className="fig fig--carton">
+          <span className="mask"><span className="fig__num">{SPEC.cartonKg}<small>kg</small></span></span>
+          <span className="fig__rule" />
+          <span className="fig__label">per carton</span>
+        </div>
+        <div className="fig fig--cartons">
+          <span className="mask"><span className="fig__num">{big(SPEC.cartonsPerContainer)}</span></span>
+          <span className="fig__rule" />
+          <span className="fig__label">cartons per {SPEC.container} container</span>
+        </div>
+        <div className="fig fig--kg">
+          <span className="mask"><span className="fig__num">{big(SPEC.kgPerContainer)}<small>kg</small></span></span>
+          <span className="fig__rule" />
+          <span className="fig__label">net weight per container</span>
+        </div>
+        <div className="fig fig--moq">
+          <span className="mask"><span className="fig__num">{SPEC.minimumOrder}</span></span>
+          <span className="fig__rule" />
+          <span className="fig__label">container minimum order</span>
+        </div>
+
+        <figure className="specs__drawing">
+          <svg className="box-draw" viewBox="0 0 520 150" role="img" aria-label={`Line drawing of a 40ft reefer container holding ${fmt(SPEC.cartonsPerContainer)} cartons`}>
+            <path pathLength={1} d="M20 40 H470 V128 H20 Z" />
+            <path pathLength={1} d="M470 40 L500 26 V114 L470 128" />
+            <path pathLength={1} d="M20 40 L50 26 H500" />
+            <path pathLength={1} d="M440 40 V128 M455 40 V128" />
+            <path pathLength={1} className="ribs" d="M60 46 V122 M100 46 V122 M140 46 V122 M180 46 V122 M220 46 V122 M260 46 V122 M300 46 V122 M340 46 V122 M380 46 V122 M420 46 V122" />
+            <line pathLength={1} x1="20" y1="142" x2="470" y2="142" />
+            <line pathLength={1} x1="20" y1="137" x2="20" y2="147" />
+            <line pathLength={1} x1="470" y1="137" x2="470" y2="147" />
+          </svg>
+          <figcaption className="tech">40 ft reefer, temperature-controlled · {fmt(SPEC.cartonsPerContainer)} × {SPEC.cartonKg} kg</figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
