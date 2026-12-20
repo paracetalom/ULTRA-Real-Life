@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { gsap, MQ, useSectionMotion } from "../lib/motion";
+import { gsap, MQ, riseChars, splitChars, useSectionMotion } from "../lib/motion";
 import { SITE } from "../content/site";
 import tree from "../assets/photos/tree.webp";
 import "./Origin.css";
@@ -9,19 +9,21 @@ export default function Origin() {
   useSectionMotion(ref, (mm, el) => {
     const q = gsap.utils.selector(el);
     mm.add(MQ.motion, () => {
-      gsap.from(q(".origin__title .mask > span"), {
-        yPercent: 108, duration: 1.4, stagger: 0.14, ease: "expo.out",
-        scrollTrigger: { trigger: q(".origin__title")[0], start: "top 78%" },
-      });
-      gsap.fromTo(q(".origin__tall"), { clipPath: "inset(100% 0% 0% 0%)" }, {
-        clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.inOut",
-        scrollTrigger: { trigger: el, start: "top 70%" },
-      });
+      riseChars(splitChars(q(".origin__title .mask > span")), { scrollTrigger: { trigger: q(".origin__title")[0], start: "top 80%" } });
       gsap.from(q(".origin__text > *"), { opacity: 0, y: 24, duration: 1, stagger: 0.12, scrollTrigger: { trigger: q(".origin__text")[0], start: "top 85%" } });
+      gsap.from(q(".origin__tick"), { scaleX: 0, transformOrigin: "0 50%", duration: 1.2, ease: "expo.inOut", scrollTrigger: { trigger: q(".origin__text")[0], start: "top 85%" } });
     });
+    // Desktop: the photo opens from a small window to its full height as it rises, tied to the scroll
     mm.add(MQ.desktop, () => {
-      gsap.to(q(".origin__tall img"), { yPercent: 12, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
-      gsap.to(q(".origin__title"), { xPercent: -6, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+      gsap.timeline({ scrollTrigger: { trigger: el, start: "top 90%", end: "top 5%", scrub: 1 } })
+        .fromTo(q(".origin__tall"), { clipPath: "inset(34% 30% 34% 30%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut" }, 0)
+        .fromTo(q(".origin__tall img"), { scale: 1.6 }, { scale: 1, ease: "power2.out" }, 0);
+      gsap.fromTo(q(".origin__tall img"), { yPercent: -4 }, { yPercent: 10, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } });
+      gsap.to(q(".origin__title"), { xPercent: -8, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+      gsap.fromTo(q(".origin__text"), { yPercent: 40 }, { yPercent: -10, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+    });
+    mm.add(MQ.mobile, () => {
+      gsap.fromTo(q(".origin__tall"), { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: q(".origin__tall")[0], start: "top 80%" } });
     });
   });
 

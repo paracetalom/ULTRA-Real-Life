@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { gsap, MQ, useSectionMotion } from "../lib/motion";
+import { gsap, MQ, ScrollTrigger, riseChars, splitChars, useSectionMotion } from "../lib/motion";
 import long from "../assets/photos/pods-long.webp";
 import pulp from "../assets/photos/pod-opened.webp";
 import small from "../assets/photos/pods-b-carton.webp";
@@ -20,16 +20,27 @@ export default function ProductStory() {
     mm.add(MQ.desktop, () => {
       const track = q(".story__track")[0] as HTMLElement;
       const dist = () => track.scrollWidth - window.innerWidth;
+      // images lean with the speed of the scroll and settle upright when it stops
+      const lean = gsap.quickTo(q(".frame__img"), "skewX", { duration: 0.5, ease: "power3.out" });
+      const settle = () => lean(0);
+      ScrollTrigger.addEventListener("scrollEnd", settle);
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: el, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.9, invalidateOnRefresh: true, anticipatePin: 1 },
+        scrollTrigger: { trigger: el, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.9, invalidateOnRefresh: true, anticipatePin: 1,
+          onUpdate: (self) => lean(gsap.utils.clamp(-7, 7, self.getVelocity() / -320)) },
       });
-      tl.to(track, { x: () => -dist(), ease: "none" }, 0);
+      tl.to(track, { x: () => -dist(), ease: "none", duration: 1 }, 0);
       q(".frame").forEach((f, i) => {
         const img = f.querySelector("img");
-        tl.fromTo(img, { scale: 1.28 }, { scale: 1, ease: "none", duration: 0.5 }, i * 0.18);
+        tl.fromTo(img, { scale: 1.3 }, { scale: 1, ease: "none", duration: 0.4 }, i * 0.2);
       });
-      tl.to(q(".story__progress span"), { scaleX: 1, ease: "none" }, 0);
-      gsap.from(q(".story__intro .mask > span"), { yPercent: 108, duration: 1.3, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 65%" } });
+      tl.to(q(".story__progress span"), { scaleX: 1, ease: "none", duration: 1 }, 0);
+      // the headline slides out a little faster than the track, captions drift against it
+      tl.to(q(".story__intro"), { xPercent: -30, opacity: 0.25, ease: "none", duration: 0.3 }, 0);
+      q(".frame figcaption").forEach((c) => {
+        gsap.fromTo(c, { x: 120 }, { x: -40, ease: "none", scrollTrigger: { trigger: c.parentElement, containerAnimation: tl, start: "left right", end: "right left", scrub: true } });
+      });
+      riseChars(splitChars(q(".story__intro .mask > span")), { scrollTrigger: { trigger: el, start: "top 65%" } });
+      return () => ScrollTrigger.removeEventListener("scrollEnd", settle);
     });
     mm.add(MQ.mobile, () => {
       q(".frame").forEach((f) => {
@@ -40,7 +51,7 @@ export default function ProductStory() {
 
   return (
     <section className="story" id="product" ref={ref} aria-labelledby="story-title">
-      <div className="story__track">
+      <div className="story__track" data-cursor="Scroll">
         <header className="story__intro">
           <p className="tech story__kicker">Khuntee sweet tamarind</p>
           <h2 className="display story__title" id="story-title">

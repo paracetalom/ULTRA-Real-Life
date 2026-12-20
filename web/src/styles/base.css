@@ -60,3 +60,6 @@ ul, ol { padding: 0; list-style: none; }
     transform: translateY(160%); transition: transform .6s var(--ease-cine); box-shadow: 0 10px 30px rgba(0,0,0,.4); }
   .float-cta.is-on { transform: none; }
 }
+
+/* split headline words (see splitChars): give the letters depth for their tilt-in */
+.wd { perspective: 900px; }
