@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image, ImageEnhance, ImageFilter
 import numpy as np
 
-SRC = Path("public/catalogue/img"); OUT = Path("src/assets/photos"); OUT.mkdir(parents=True, exist_ok=True)
+SRC = Path("catalogue/img"); OUT = Path("web/src/assets/photos"); OUT.mkdir(parents=True, exist_ok=True)
 # name: (file, crop box as fractions l,t,r,b, light centre x,y, darkness 0..1)
 SOURCES = {
     # client photos (Dec 2026), sources kept in photos-src/

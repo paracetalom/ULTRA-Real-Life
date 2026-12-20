@@ -1,20 +1,22 @@
 # เว็บ KHUNTEE (มะขามหวานส่งออก)
 
-เว็บเป็น React + TypeScript + Vite + GSAP ขึ้นออนไลน์ฟรีด้วย GitHub Pages ผ่าน GitHub Actions
+เว็บเป็น React + TypeScript + Vite + GSAP ขึ้นออนไลน์ฟรีด้วย GitHub Pages (Deploy from a branch: `main` / root)
 แคตตาล็อกพลิกหน้าเดิม (ULTRA Real Life) ยังอยู่ที่ `/catalogue/` และ PDF ที่ `/catalogue/ultra-real-life-catalogue-2027.pdf`
 
 ## โครงไฟล์
-- `src/content/site.ts` **ไฟล์เดียวที่ต้องแก้ข้อมูลธุรกิจ** ชื่อแบรนด์ อีเมล WhatsApp Snapchat LINE ลิงก์ฟอร์ม Google Sheets สเปกสินค้า ตลาด และรายการสินค้า (เพิ่มข้าวในอนาคตได้ที่ `PRODUCTS`)
-- `src/components/` แต่ละ section ของหน้าเว็บ (Hero, Origin, ProductStory, Specs, Quality, GlobalMap, Inquiry, Footer)
-- `src/assets/photos/` รูปที่ปรับสีแล้ว สร้างจาก `scripts/grade-photos.py`
+- `web/` **โค้ดต้นฉบับของเว็บ** แก้ที่นี่เท่านั้น
+- `index.html`, `assets/`, `favicon.svg`, `og.jpg` ที่ root คือ **ไฟล์ที่ build แล้ว** ห้ามแก้ด้วยมือ ให้รัน `npm run build` แล้ว commit ใหม่
+- `web/src/content/site.ts` **ไฟล์เดียวที่ต้องแก้ข้อมูลธุรกิจ** ชื่อแบรนด์ อีเมล WhatsApp Snapchat LINE ลิงก์ฟอร์ม Google Sheets สเปกสินค้า ตลาด และรายการสินค้า (เพิ่มข้าวในอนาคตได้ที่ `PRODUCTS`)
+- `web/src/components/` แต่ละ section ของหน้าเว็บ (Hero, Origin, ProductStory, Specs, Quality, GlobalMap, Inquiry, Footer)
+- `web/src/assets/photos/` รูปที่ปรับสีแล้ว สร้างจาก `scripts/grade-photos.py`
 - `photos-src/` รูปต้นฉบับที่ลูกค้าส่งมา
 - `apps-script/Code.gs` โค้ดรับฟอร์มลง Google Sheets (ไม่ได้ขึ้นเว็บ)
-- `public/catalogue/` แคตตาล็อกพลิกหน้าและ PDF เดิม
+- `catalogue/` แคตตาล็อกพลิกหน้าและ PDF เดิม
 
 **ห้ามใส่ราคาในไฟล์ใดๆ ของ repo นี้** เพราะ repo เป็น public ราคาเก็บไว้ที่ `notes/pricing-internal.md` ในโฟลเดอร์โปรเจกต์เท่านั้น
 
 ## แก้ข้อมูลติดต่อ
-เปิด `src/content/site.ts` แล้วใส่ค่าใน `contact` ช่องไหนเว้นว่าง `""` จะไม่แสดงบนเว็บ
+เปิด `web/src/content/site.ts` แล้วใส่ค่าใน `contact` ช่องไหนเว้นว่าง `""` จะไม่แสดงบนเว็บ
 - `whatsapp` ใส่ตัวเลขพร้อมรหัสประเทศ ไม่ต้องมี + เช่น `66812345678`
 - `origin` ตอนนี้เขียนว่า Phetchabun, Thailand ช่วยยืนยันกับซัพพลายเออร์
 
@@ -27,21 +29,21 @@
 ```
 npm install
 npm run dev      # เปิด http://localhost:5173
-npm run build    # สร้างไฟล์จริงใน dist/
+npm run build    # สร้างไฟล์จริงลงที่ root ของ repo (index.html + assets/) ต้อง commit ด้วย
 ```
 
-## เอาขึ้นออนไลน์ (ทำครั้งเดียว)
-1. Merge PR เข้า `main`
-2. GitHub repo → Settings → Pages → Build and deployment → Source: เลือก **GitHub Actions**
-3. ไปที่แท็บ Actions รอให้ "Deploy site to GitHub Pages" เป็นสีเขียว (ประมาณ 1–2 นาที)
-4. ลิงก์เว็บ: `https://paracetalom.github.io/ULTRA-Real-Life/` (ตัวพิมพ์ใหญ่เล็กต้องตรง)
-หลังจากนี้ทุกครั้งที่ push เข้า `main` เว็บจะอัปเดตเอง
+## เอาขึ้นออนไลน์
+GitHub Pages ตั้งไว้เป็น Deploy from a branch → `main` / `(root)` อยู่แล้ว จึงไม่ต้องตั้งค่าเพิ่ม
+1. แก้โค้ดใน `web/`
+2. รัน `npm run build` (ไฟล์ที่ root จะถูกสร้างใหม่)
+3. commit ทั้ง `web/` และไฟล์ที่ build แล้ว แล้ว push เข้า `main`
+4. รอ 1–2 นาที แล้วเปิด `https://paracetalom.github.io/ULTRA-Real-Life/` (ตัวพิมพ์ใหญ่เล็กต้องตรง)
 
 ## ต่อฟอร์มเข้า Google Sheets (ประมาณ 10 นาที)
 1. สร้าง Google Sheet ใหม่ → Extensions → Apps Script วางเนื้อหา `apps-script/Code.gs` ทั้งหมด → Save
 2. เลือกฟังก์ชัน `setup` → Run หนึ่งครั้ง (กด Allow)
 3. Deploy → New deployment → Web app, Execute as: **Me**, Who has access: **Anyone**
-4. Copy URL ที่ลงท้าย `/exec` ไปใส่ `formEndpoint` ใน `src/content/site.ts` แล้ว push
+4. Copy URL ที่ลงท้าย `/exec` ไปใส่ `formEndpoint` ใน `web/src/content/site.ts` แล้ว push
 5. ถ้าแก้ `Code.gs` ภายหลัง ต้อง Deploy → Manage deployments → Edit → Version: New version
 
 ฟอร์มส่งช่องเหล่านี้: `name, company, country, email, phone (WhatsApp), port, containers, incoterm, grade, product, message, source, page`

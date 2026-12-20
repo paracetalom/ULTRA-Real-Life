@@ -19,5 +19,5 @@ for (let lat = 72.5; lat >= -57.5; lat -= STEP) {
     if (geoContains(land, [lon, lat])) dots.push([+(lon + 180).toFixed(2), +(75 - lat).toFixed(2), region(lon, lat)]);
   }
 }
-writeFileSync(new URL("../src/content/worldDots.json", import.meta.url), JSON.stringify(dots));
+writeFileSync(new URL("../web/src/content/worldDots.json", import.meta.url), JSON.stringify(dots));
 console.log(dots.length, "dots");
